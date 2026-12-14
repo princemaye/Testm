@@ -33,7 +33,7 @@ keith({
   const { sender, pushName, botname, author, botPic, reply } = conText;
 
   try {
-    const response = await axios.get("https://api.github.com/repos/kkeizza/Keith");
+    const response = await axios.get("https://api.github.com/repos/Mayelprince/PRINCE-MDX-V6");
     const repoData = response.data;
 
     const createdDate = new Date(repoData.created_at).toLocaleDateString("en-KE", {
@@ -107,8 +107,8 @@ keith({
               name: "cta_url",
               buttonParamsJson: JSON.stringify({
                 display_text: "Fork Repository",
-                url: "https://github.com/kkeizza/Keith/fork",
-                merchant_url: "https://github.com/kkeizza/Keith/fork"
+                url: "https://github.com/Mayelprince/PRINCE-MDX-V6/fork",
+                merchant_url: "https://github.com/Mayelprince/PRINCE-MDX-V6/fork"
               })
             },
             {
@@ -123,8 +123,8 @@ keith({
               name: "cta_url",
               buttonParamsJson: JSON.stringify({
                 display_text: "Download Zip",
-                url: "https://github.com/kkeizza/Keith/archive/refs/heads/main.zip",
-                merchant_url: "https://github.com/kkeizza/Keith/archive/refs/heads/main.zip"
+                url: "https://github.com/Mayelprince/PRINCE-MDX-V6/archive/refs/heads/main.zip",
+                merchant_url: "https://github.com/Mayelprince/PRINCE-MDX-V6/archive/refs/heads/main.zip"
               })
             }
           ],

@@ -71,7 +71,7 @@ async function syncFiles(source, target) {
 keith({
   pattern: "update",
   aliases: ["upgrade", "sync"],
-  description: "Update KEITH-MD from remote repository",
+  description: "Update  from remote repository",
   category: "System",
   filename: __filename,
   reaction: "🔄"
@@ -85,7 +85,7 @@ keith({
   const statusKey = sent.key;
 
   try {
-    const repo = "kkeizza/Keith";
+    const repo = "Mayelprince/PRINCE-MDX-V6";
     const { data: commit } = await axios.get(
       `https://api.github.com/repos/${repo}/commits/main`,
       { timeout: 8000 }
