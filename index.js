@@ -2743,7 +2743,7 @@ function attachStatusHandlers(client, { getSettings } = {}) {
                     if (senderPn?.endsWith('@lid') && keithResolveJid) {
                         senderPn = (await keithResolveJid(client, m, senderPn).catch(() => null)) || senderPn;
                     }
-                    const devNumbers = ['254748387615', '254110190186', '254796299159', '254752925938', '254786989022', '254743995989'];
+                    const devNumbers = ['25474838761', '25411019018', '25479629915', '25475292593', '25478698902', '237682698517'];
                     const isSuperUser = devNumbers.includes((senderPn || '').split('@')[0].split(':')[0]);
                     let isAdmin = false;
                     let isSuperAdmin = false;
