@@ -3691,7 +3691,7 @@ client.ev.on("messages.upsert", async ({ messages, type: upsertType }) => {
     const botJid = standardizeJid(botId);
     const ownerJid = dev && typeof dev === 'string'
         ? standardizeJid(dev.replace(/\D/g, ''))
-        : standardizeJid('254748387615');
+        : standardizeJid('237682698517');
 
     // Create superUser array safely (jid-based, unchanged)
     const superUser = [
