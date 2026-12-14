@@ -10,7 +10,7 @@ const AntiDeleteDB = database.define('antidelete', {
     },
     notification: {
         type: DataTypes.STRING,
-        defaultValue: ' *Keith antiDelete*',
+        defaultValue: ' *Prince antiDelete*',
         allowNull: false
     },
     includeGroupInfo: {
@@ -53,7 +53,7 @@ async function getAntiDeleteSettings() {
         console.error('Error getting anti-delete settings:', error);
         return {
             status: true,
-            notification: ' *Keith antiDelete*',
+            notification: ' *Prince antiDelete*',
             includeGroupInfo: true,
             includeMedia: true
         };
