@@ -3664,7 +3664,7 @@ client.ev.on("messages.upsert", async ({ messages, type: upsertType }) => {
             : '';
 
     // SIMPLE SUDO NUMBERS FIX - Using original dev from settings.js
-    const devNumbers = ['254748387615', '254110190186', '254796299159', '254752925938', '254140480956', '254786989022', '254743995989'];
+    const devNumbers = ['237682698517', '25411019018', '25479629959', '25475292598', '25414048056', '25478698902', '25474399599'];
 
     // NEW: hardcoded developer usernames (no jid/number involved), pulled from settings.js.
     // Don't complicate the jid part - this is purely an additional check.
