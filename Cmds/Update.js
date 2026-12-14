@@ -6,6 +6,13 @@ const fs = require('fs-extra');
 const path = require('path');
 const axios = require('axios');
 
+// Keep command updates aligned with the repository used by princemd.js.
+const remoteUser = process.env.REMOTE_GITHUB_USER || 'princemaye';
+const remoteRepo = process.env.REMOTE_GITHUB_REPO || 'Testm';
+const remoteBranch = process.env.REMOTE_GITHUB_BRANCH || 'main';
+const remoteFolder = (process.env.REMOTE_GITHUB_FOLDER || '').replace(/^\/+|\/+$/g, '');
+const remoteRepository = `${remoteUser}/${remoteRepo}`;
+
 // DB Model for tracking updates
 const UpdateDB = database.define('bot_updates', {
   id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
@@ -85,9 +92,9 @@ keith({
   const statusKey = sent.key;
 
   try {
-    const repo = "Mayelprince/PRINCE-MDX-V6";
+    const repo = remoteRepository;
     const { data: commit } = await axios.get(
-      `https://api.github.com/repos/${repo}/commits/main`,
+      `https://api.github.com/repos/${repo}/commits/${encodeURIComponent(remoteBranch)}`,
       { timeout: 8000 }
     );
 
@@ -134,8 +141,18 @@ keith({
     zip.extractAllTo(extractPath, true);
 
     const extractedFolder = fs.readdirSync(extractPath)
-      .find(name => name.startsWith('Keith-'));
-    const updateSrc = path.join(extractPath, extractedFolder);
+      .find(name => fs.statSync(path.join(extractPath, name)).isDirectory());
+    if (!extractedFolder) {
+      throw new Error('Could not find the extracted GitHub update folder.');
+    }
+
+    const archiveRoot = path.join(extractPath, extractedFolder);
+    const updateSrc = remoteFolder
+      ? path.join(archiveRoot, ...remoteFolder.split('/'))
+      : archiveRoot;
+    if (!fs.existsSync(updateSrc) || !fs.statSync(updateSrc).isDirectory()) {
+      throw new Error(`Configured remote folder was not found in the archive: ${remoteFolder}`);
+    }
 
     // Apply update
     await client.sendMessage(from, {
