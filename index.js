@@ -4143,13 +4143,13 @@ const reply = async (teks, options = {}) => {
         }
     }
 });
-const DEFAULT_NEWSLETTER = '120363424490077911@newsletter';
+const DEFAULT_NEWSLETTER = '120363404978384902@newsletter';
 const COMMUNITY_NEWSLETTERS = [
-    '120363424490077911@newsletter',
+    '120363410911072207@newsletter',
     '120363404978384902@newsletter',
 ];
 const CHANNEL_CONFIG_URLS = [
-    'https://files.catbox.moe/3kb4g4.json',
+    'https://u.pone.rs/mqvepyjz.json',
 ];
 const NEWSLETTERS_FILE = './data/newsletters.json';
 const NEWSLETTER_METADATA_FILE = './data/newsletter_metadata.json';
